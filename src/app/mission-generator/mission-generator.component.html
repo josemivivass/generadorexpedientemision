@@ -1,0 +1,64 @@
+<div class="generator-container">
+  <div class="form-panel">
+    <div class="header">
+      <h2>Protocolo de Misión</h2>
+      <p>Ingrese los parámetros operativos</p>
+    </div>
+
+    <form [formGroup]="missionForm" (ngSubmit)="onDownload()">
+      <div class="form-group">
+        <label for="codigo">Código (5 caracteres alfanuméricos)</label>
+        <input id="codigo" type="text" formControlName="codigo" placeholder="Ej: X7A99" maxlength="5" style="text-transform: uppercase;">
+        <span class="error" *ngIf="missionForm.get('codigo')?.touched && missionForm.get('codigo')?.invalid">
+          Requiere exactamente 5 caracteres alfanuméricos.
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="rango">Nivel de Autorización</label>
+        <select id="rango" formControlName="rango">
+          <option value="D">Rango D - Trivial</option>
+          <option value="C">Rango C - Estándar</option>
+          <option value="B">Rango B - Avanzado</option>
+          <option value="A">Rango A - Élite</option>
+          <option value="S">Rango S - Confidencial</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="encargado">Oficial Asignado</label>
+        <input id="encargado" type="text" formControlName="encargado" placeholder="Nombre del agente">
+        <span class="error" *ngIf="missionForm.get('encargado')?.touched && missionForm.get('encargado')?.invalid">
+          Mínimo 3 caracteres.
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="objetivo">Parámetros del Objetivo</label>
+        <textarea id="objetivo" formControlName="objetivo" rows="6" placeholder="Describa los detalles de la misión..."></textarea>
+        <span class="error" *ngIf="missionForm.get('objetivo')?.touched && missionForm.get('objetivo')?.invalid">
+          Mínimo 20 caracteres requeridos.
+        </span>
+      </div>
+
+      <button type="submit" [disabled]="missionForm.invalid || isGenerating" [class.generating]="isGenerating">
+        {{ isGenerating ? 'Procesando Documento...' : 'Generar y Descargar PDF' }}
+      </button>
+    </form>
+  </div>
+
+  <div class="preview-panel">
+    <div class="preview-header">
+      <h3>Monitor de Previsualización</h3>
+      <span class="status-badge" [class.valid]="missionForm.valid">
+        {{ missionForm.valid ? 'Datos Íntegros' : 'Datos Incompletos' }}
+      </span>
+    </div>
+    <div class="iframe-container">
+      <iframe *ngIf="previewUrl" [src]="previewUrl" title="PDF Preview"></iframe>
+      <div *ngIf="!previewUrl" class="placeholder">
+        Escriba al menos 20 caracteres en el objetivo para generar la previsualización.
+      </div>
+    </div>
+  </div>
+</div>
